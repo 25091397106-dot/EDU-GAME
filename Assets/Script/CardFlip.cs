@@ -1,6 +1,6 @@
-
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CardFlip : MonoBehaviour
 {
@@ -12,7 +12,8 @@ public class CardFlip : MonoBehaviour
     void Update()
     {
         // Tekan F untuk mencoba membalik kartu
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Keyboard.current != null &&
+            Keyboard.current.fKey.wasPressedThisFrame)
         {
             BalikKartu();
         }
